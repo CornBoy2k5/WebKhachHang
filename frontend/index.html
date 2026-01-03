@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhà Hàng Việt Nam - Ẩm Thực Truyền Thống</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="https://www.facebook.com/ngo.thang.837808" target="_blank">
+                    <i class="fas fa-utensils"></i>
+                    <span>Nhà Hàng Việt Nam</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Trang chủ</a></li>
+                <li><a href="#bestsellers" class="nav-link">Best Sellers</a></li>
+                <li><a href="#promotions" class="nav-link">Khuyến mãi</a></li>
+                <li><a href="#events" class="nav-link">Sự kiện</a></li>
+                <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+            </ul>
+            <div class="nav-auth" id="nav-auth">
+                <!-- Hiển thị khi chưa đăng nhập -->
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn btn-outline" onclick="openModal('loginModal')">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal('registerModal')">
+                        <i class="fas fa-user-plus"></i> Đăng ký
+                    </button>
+                </div>
+                <!-- Hiển thị khi đã đăng nhập -->
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <button class="btn btn-primary" onclick="openModal('reservationModal')">
+                        <i class="fas fa-calendar-alt"></i> Đặt bàn
+                    </button>
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="user-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name">Tài khoản</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="dropdown-content">
+                            <a href="#" onclick="openModal('profileModal')"><i class="fas fa-user"></i> Thông tin tài khoản</a>
+                            <a href="#" onclick="openModal('myReservationsModal')"><i class="fas fa-list"></i> Lịch sử đặt bàn</a>
+                            <a href="#" onclick="openModal('changePasswordModal')"><i class="fas fa-key"></i> Đổi mật khẩu</a>
+                            <hr>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slideshow -->
+    <section id="home" class="hero">
+        <div class="slideshow-container" id="slideshow">
+            <!-- Slides sẽ được tạo bằng JavaScript -->
+        </div>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Chào Mừng Đến Với</h1>
+                <h2 id="restaurant-name">Nhà Hàng Việt Nam</h2>
+                <p id="restaurant-desc">Trải nghiệm ẩm thực Việt Nam đích thực</p>
+                <div class="hero-buttons">
+                    <a href="#bestsellers" class="btn btn-primary btn-lg">
+                        <i class="fas fa-star"></i> Xem Best Sellers
+                    </a>
+                    <a href="#promotions" class="btn btn-outline btn-lg">
+                        <i class="fas fa-tags"></i> Khuyến mãi
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Slideshow Navigation -->
+        <div class="slideshow-nav">
+            <button class="slide-btn prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="slide-dots" id="slide-dots"></div>
+            <button class="slide-btn next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section id="bestsellers" class="section bestsellers-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="fas fa-fire"></i> Được yêu thích nhất</span>
+                <h2 class="section-title">Best Sellers</h2>
+                <p class="section-desc">Những món ăn được khách hàng yêu thích và đánh giá cao nhất</p>
+            </div>
+            <div class="bestsellers-grid" id="bestsellers-grid">
+                <!-- Sẽ được tạo bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section id="promotions" class="section promotions-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="fas fa-percent"></i> Ưu đãi đặc biệt</span>
+                <h2 class="section-title">Khuyến Mãi Đang Diễn Ra</h2>
+                <p class="section-desc">Đừng bỏ lỡ những ưu đãi hấp dẫn từ nhà hàng</p>
+            </div>
+            <div class="promotions-grid" id="promotions-grid">
+                <!-- Sẽ được tạo bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section events-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="fas fa-calendar-star"></i> Đừng bỏ lỡ</span>
+                <h2 class="section-title">Chương Trình & Sự Kiện</h2>
+                <p class="section-desc">Các chương trình đặc biệt đang diễn ra tại nhà hàng</p>
+            </div>
+            <div class="events-grid" id="events-grid">
+                <!-- Sẽ được tạo bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i class="fas fa-map-marker-alt"></i> Liên hệ</span>
+                <h2 class="section-title">Thông Tin Liên Hệ</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Địa chỉ</h3>
+                            <p id="contact-address">123 Đường ABC, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Điện thoại</h3>
+                            <p id="contact-phone">0901088317</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p id="contact-email">Ducthangduong8@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h3>Giờ mở cửa</h3>
+                            <p id="contact-hours">10:00 - 22:00 (Thứ 2 - Chủ nhật)</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ngo.thang.837808" target="_blank" class="social-link" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/nthangdd_31/" target="_blank" class="social-link" id="social-instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@ngothang81" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe 
+                        id="contact-map-iframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4241674197956!2d106.69532831533417!3d10.778789792319234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4670702e31%3A0xa5777fb3a5bb9972!2sBen%20Thanh%20Market!5e0!3m2!1sen!2s!4v1640000000000!5m2!1sen!2s" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <a href="https://www.facebook.com/ngo.thang.837808" target="_blank" class="footer-logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Nhà Hàng Việt Nam</span>
+                </a>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/ngo.thang.837808" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/nthangdd_31/" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@ngothang81" target="_blank" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                <p>&copy; 2026 Nhà Hàng Việt Nam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Đăng Nhập</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" required placeholder="Nhập email của bạn">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Mật khẩu</label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu">
+                        <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Ghi nhớ đăng nhập
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                </button>
+            </form>
+            <div class="modal-footer">
+                <p>Chưa có tài khoản? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Đăng ký ngay</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Đăng Ký</h2>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName"><i class="fas fa-user"></i> Họ và tên</label>
+                    <input type="text" id="registerName" required placeholder="Nhập họ và tên">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" required placeholder="Nhập email của bạn">
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone"><i class="fas fa-phone"></i> Số điện thoại</label>
+                    <input type="tel" id="registerPhone" placeholder="Nhập số điện thoại (tùy chọn)">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword"><i class="fas fa-lock"></i> Mật khẩu</label>
+                    <div class="password-input">
+                        <input type="password" id="registerPassword" required placeholder="Nhập mật khẩu (ít nhất 6 ký tự)" minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword"><i class="fas fa-lock"></i> Xác nhận mật khẩu</label>
+                    <div class="password-input">
+                        <input type="password" id="registerConfirmPassword" required placeholder="Nhập lại mật khẩu">
+                        <button type="button" class="toggle-password" onclick="togglePassword('registerConfirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Đăng ký
+                </button>
+            </form>
+            <div class="modal-footer">
+                <p>Đã có tài khoản? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Đăng nhập</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Thông Tin Tài Khoản</h2>
+                <button class="close-btn" onclick="closeModal('profileModal')">&times;</button>
+            </div>
+            <form id="profileForm" onsubmit="handleUpdateProfile(event)">
+                <div class="form-group">
+                    <label for="profileEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="profileEmail" readonly class="readonly-input">
+                </div>
+                <div class="form-group">
+                    <label for="profileName"><i class="fas fa-user"></i> Họ và tên</label>
+                    <input type="text" id="profileName" required placeholder="Nhập họ và tên">
+                </div>
+                <div class="form-group">
+                    <label for="profilePhone"><i class="fas fa-phone"></i> Số điện thoại</label>
+                    <input type="tel" id="profilePhone" placeholder="Nhập số điện thoại">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> Cập nhật thông tin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Đổi Mật Khẩu</h2>
+                <button class="close-btn" onclick="closeModal('changePasswordModal')">&times;</button>
+            </div>
+            <div id="changePasswordStep1">
+                <p class="modal-desc">Chúng tôi sẽ gửi mã OTP đến email của bạn để xác nhận.</p>
+                <button class="btn btn-primary btn-block" onclick="sendOTP()">
+                    <i class="fas fa-paper-plane"></i> Gửi mã OTP
+                </button>
+            </div>
+            <div id="changePasswordStep2" style="display: none;">
+                <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                    <div class="form-group">
+                        <label for="otpCode"><i class="fas fa-key"></i> Mã OTP</label>
+                        <input type="text" id="otpCode" required placeholder="Nhập mã OTP 6 chữ số" maxlength="6">
+                        <small class="form-hint">Mã OTP đã được gửi đến email của bạn</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword"><i class="fas fa-lock"></i> Mật khẩu mới</label>
+                        <div class="password-input">
+                            <input type="password" id="newPassword" required placeholder="Nhập mật khẩu mới (ít nhất 6 ký tự)" minlength="6">
+                            <button type="button" class="toggle-password" onclick="togglePassword('newPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPassword"><i class="fas fa-lock"></i> Xác nhận mật khẩu mới</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmNewPassword" required placeholder="Nhập lại mật khẩu mới">
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmNewPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-check"></i> Đổi mật khẩu
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p>Không nhận được mã? <a href="#" onclick="sendOTP()">Gửi lại OTP</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-calendar-alt"></i> Đặt Bàn</h2>
+                <button class="close-btn" onclick="closeModal('reservationModal')">&times;</button>
+            </div>
+            <form id="reservationForm" onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reservationDate"><i class="fas fa-calendar"></i> Ngày</label>
+                        <input type="date" id="reservationDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reservationTime"><i class="fas fa-clock"></i> Giờ</label>
+                        <select id="reservationTime" required>
+                            <option value="">Chọn giờ</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                            <option value="20:00">20:00</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reservationGuests"><i class="fas fa-users"></i> Số khách</label>
+                    <select id="reservationGuests" required>
+                        <option value="">Chọn số khách</option>
+                        <option value="1">1 người</option>
+                        <option value="2">2 người</option>
+                        <option value="3">3 người</option>
+                        <option value="4">4 người</option>
+                        <option value="5">5 người</option>
+                        <option value="6">6 người</option>
+                        <option value="7">7 người</option>
+                        <option value="8">8 người</option>
+                        <option value="9">9 người</option>
+                        <option value="10">10 người</option>
+                        <option value="11">11 người</option>
+                        <option value="12">12+ người</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-chair"></i> Chọn bàn</label>
+                    <div class="tables-grid" id="tables-grid">
+                        <p class="text-muted">Vui lòng chọn ngày, giờ và số khách để xem bàn trống</p>
+                    </div>
+                    <input type="hidden" id="selectedTable" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequest"><i class="fas fa-comment"></i> Yêu cầu đặc biệt (tùy chọn)</label>
+                    <textarea id="specialRequest" rows="3" placeholder="VD: Bàn gần cửa sổ, có ghế trẻ em..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-check"></i> Xác nhận đặt bàn
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Reservations Modal -->
+    <div class="modal" id="myReservationsModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-list"></i> Lịch Sử Đặt Bàn</h2>
+                <button class="close-btn" onclick="closeModal('myReservationsModal')">&times;</button>
+            </div>
+            <div class="reservations-list" id="reservations-list">
+                <!-- Sẽ được tạo bằng JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-utensils fa-spin"></i>
+            <p>Đang tải...</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
